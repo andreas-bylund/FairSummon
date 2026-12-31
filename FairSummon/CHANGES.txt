@@ -1,0 +1,24 @@
+FairSummon is a modified version of Wuber 4.2.0 (https://github.com/WuberAddon/wuber).
+Copyright (c) 2026 Anita Lift and contributors. Licensed under GPL-3.0-only, see LICENSE.
+
+Changed on 2026-12-31:
+- Wuber's own passenger window, themes, name plate effects, food deliveries, tips and news cards are removed.
+- The files in the folder Bylund are new: a plain list, a ride view, settings and a flat look for the driver window.
+- Nothing is attached to the world map until drivers on the map are switched on.
+- None of Wuber's pictures or sounds are included: every picture is drawn for this addon. It has its own name, icon and saved data.
+- The world map shows one mark for each place with drivers. Places can be saved as favourites.
+- The driver window has the list's header, a strip of pages at its foot and shorter words; the texts the player sees name this addon.
+- The small panel under the Warlock's button shows only the queue. A place without drivers can be asked for in the list.
+- The addon is in English for everyone. Settings of removed parts are left out.
+- A Warlock is told when somebody asks for a place, and sees where people want to go and what the others ask.
+- There is no Advertise button, reminder or command: the addon posts no line in public chat.
+- The page Places counts how many customers each place has, by hour, for the last seven days. Only places, hours and numbers are saved.
+- From those numbers, how many sell at a place and what they ask, it estimates what a crew could earn there in an hour.
+- The windows are those of Wuber 2.9.31, changed for this addon. The network, the rides and the queue are those of Wuber 4.2.0.
+- A gift ride can be taken back for five seconds. Nobody is asked for a ride the player can't pay.
+- Drivers who ask less than 1g are shown in the list, also outside WUBER HOUR.
+- No player has a special place: nobody is sorted first for a mark or a name, no built-in names, no starter list, no report to anybody and no word about newer Wuber versions.
+- Close asks nothing: riders in the group, or who have paid, still get their summon. Regulars can get a lower price again.
+- It was called Bylund Summons up to 0.5.0.
+Fonts: Inter, SIL Open Font License 1.1, see Media/fonts/OFL.txt.
+This addon is not made or supported by the author of Wuber.

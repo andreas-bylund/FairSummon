@@ -1,0 +1,66 @@
+if select(2, ...).bylundOff then return end -- After Core.Base: this addon starts quiet. Everything here can be switched on again in the settings.
+local _, W = ...
+
+local QUIET = {
+	fx = "off", reduceMotion = true, plates = false, mapPins = false,
+	birdTip = false, flightOffers = false, flightMapCard = false, nextStop = false, suggestions = false,
+	tipsOn = false, weeklyRecap = false, newsCard = false, midFlight = false, mageTip = false, eatsOffers = false,
+	glowOthers = false, ballerOthers = false, xmasHat = false, bylundSound = true,
+}
+for k, v in pairs(QUIET) do W.DEFAULTS[k] = v end
+
+-- Settings of parts that are not in this addon: their rows are left out, and they stay off.
+local GONE = {
+	fx = "off", reduceMotion = true, plates = false, emblems = false, xmasHat = false, glowOthers = false, ballerOthers = false,
+	tipsOn = false, weeklyRecap = false, newsCard = false, suggestions = false, flightMapCard = false, favOnline = false,
+	heardSellers = false, acceptSeller = false, thankSellers = false, clickersBoard = false, streamMark = false, advertOnline = false,
+}
+W.BylundDrop = { tips = true, flightOffers = true, showDriverNotes = true, listButtons = true, ballerShades = true, myEmblem = true, showEnglish = true, ["drive.adEvery"] = true }
+for k in pairs(GONE) do W.BylundDrop[k] = true end
+
+local init = W.InitDB
+-- This addon was called Bylund Summons before. What was saved under that name is taken over once, when nothing is saved under the
+-- new one yet (the old folder is then only a TOC that names its saved data).
+local function takeOver()
+	local new, old = "FairSummonDB", "BylundSummonsDB"
+	if new == old or type(rawget(_G, new)) == "table" or type(rawget(_G, old)) ~= "table" then return end
+	local function copy(v)
+		if type(v) ~= "table" then return v end
+		local o = {}
+		for k, x in pairs(v) do o[k] = copy(x) end
+		return o
+	end
+	_G[new] = copy(_G[old])
+end
+function W.InitDB()
+	takeOver()
+	local db = init()
+	if type(db) ~= "table" then return db end
+	if db.bylund ~= 1 then
+		db.bylund = 1
+		for k, v in pairs(QUIET) do db[k] = v end
+		db.heardSellers = false -- (the list of sellers without Wuber is not in this addon: no reading of public chat for it)
+	end
+	for k, v in pairs(GONE) do db[k] = v end
+	db.simpleNote = nil
+	db.coach, db.holdTip = false, true
+	return db
+end
+
+-- The player's favourite places: names as in W.PLACES, saved for the whole account.
+local Fav = {}
+W.BylundFav = Fav
+local function name(dest)
+	local p = W.Str(dest) and W.ExactPlace(dest)
+	return p and p.name or W.Str(dest)
+end
+Fav.Name = name
+function Fav.All() return W.db and W.db.bylundPlaces or {} end
+function Fav.Has(dest) return Fav.All()[name(dest) or ""] == true end
+function Fav.Toggle(dest)
+	local n = name(dest)
+	if not (n and W.db) then return end
+	W.db.bylundPlaces = W.db.bylundPlaces or {}
+	W.db.bylundPlaces[n] = not W.db.bylundPlaces[n] or nil
+	W.Fire("SETTINGS", "bylundPlaces")
+end
