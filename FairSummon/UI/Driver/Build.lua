@@ -632,7 +632,7 @@ function D.PillClick()
 	D.SkipClick()
 end
 
--- The hero card: the big button's slot at its top (the secure WuberDriveButton is laid over it) and, under it, the
+-- The hero card: the big button's slot at its top (the secure FairSummonDriveButton is laid over it) and, under it, the
 -- Drive row (buildControls). The card's violet fill, rim and glow are drawn here; docked, the button shows only its
 -- words and its accent line on top. (2.9.1) The card has no top band any more: the Part-time clock and Skip are on the
 -- status line above it.

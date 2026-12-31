@@ -159,7 +159,7 @@ local function buttonBoxes()
 	local out = {}
 	local ue = N(Try(UIParent, "GetEffectiveScale"))
 	if not (ue and ue > 0) then return nil end
-	for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberNewsCard", "WuberInFlight", "WuberTipCard", "WuberRealmAskCard", "WuberDriveFrame", "WuberFrame" }) do
+	for _, name in ipairs({ "FairSummonDriveButton", "WuberDriveMini", "WuberNewsCard", "WuberInFlight", "WuberTipCard", "WuberRealmAskCard", "WuberDriveFrame", "WuberFrame" }) do
 		addBox(out, ue, rawget(_G, name))
 	end
 	addBox(out, ue, st.pop)

@@ -38,7 +38,7 @@ if select(2, ...).bylundOff then return end -- Module: Drive.Cast
 --
 -- Wuber Drive: the big button (agent B). Ported from Ritual Rides 1.4.1's Button.lua.
 --
--- WuberDriveButton is the only secure driver button: a real click (or the key bound to it)
+-- FairSummonDriveButton is the only secure driver button: a real click (or the key bound to it)
 -- runs what it holds, and what it holds is always the next thing due in this window:
 --
 --   * accept a rider's trade once the amount is right (it presses the game's own Trade

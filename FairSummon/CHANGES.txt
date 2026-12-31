@@ -19,6 +19,7 @@ Changed on 2026-12-31:
 - Drivers who ask less than 1g are shown in the list, also outside WUBER HOUR.
 - No player has a special place: nobody is sorted first for a mark or a name, no built-in names, no starter list, no report to anybody and no word about newer Wuber versions.
 - Close asks nothing: riders in the group, or who have paid, still get their summon. Regulars can get a lower price again.
+- The key bindings and the big button have names of their own, so they don't clash with Wuber's.
 - It was called Bylund Summons up to 0.5.0.
 Fonts: Inter, SIL Open Font License 1.1, see Media/fonts/OFL.txt.
 This addon is not made or supported by the author of Wuber.

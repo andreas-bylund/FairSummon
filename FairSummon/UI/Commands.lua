@@ -1,7 +1,7 @@
 if select(2, ...).bylundOff then return end -- Module: UI.Commands
 -- Purpose: /wuber and /ride (was Commands.lua): open or close the app; older words still work; W.SelfTest
 --   for Settings' "Check my game".
--- API: W.SelfTest, W.SlashCommand, W.MissingParts, SLASH_WUBER1, SLASH_WUBER2, BINDING_HEADER_WUBER, BINDING_NAME_WUBER_TOGGLE
+-- API: W.SelfTest, W.SlashCommand, W.MissingParts, SLASH_WUBER1, SLASH_WUBER2, BINDING_HEADER_FAIRSUMMON, BINDING_NAME_FAIRSUMMON_TOGGLE
 -- Internals: (none)
 -- Uses: (none: Core via W)
 -- Later: Core.Perf (W.Perf.Command: /wuber perf), FX.Emblem (W.Emblem.Command: /wuber emblem), UI.Bug (UI.Bug.Open: /wuber bug; UI.Bug.OpenImprove: /wuber improve; UI.Bug.OpenNetReport: /wuber netreport), Drive.Careful (DR.ClearUnsure: /wuber improve clear), UI.Tips (IsOn, SetOn, ShowNow, ShowAgain: /wuber tips),
@@ -989,13 +989,13 @@ end
 
 -- The game's Key Bindings list (Wuber/Bindings.xml, which the game loads by itself): the heading and the two names.
 -- Short names (the list shows about 22 letters). The big button's key there is a CLICK binding on the secure
--- WuberDriveButton, a real key press; the Set row in Settings (Drive/Button.lua, an override binding) is a second way
+-- FairSummonDriveButton, a real key press; the Set row in Settings (Drive/Button.lua, an override binding) is a second way
 -- to the same button: the override wins when both use one key, so one press is one click, and neither clears the other.
-BINDING_HEADER_WUBER = "Wuber"
+BINDING_HEADER_FAIRSUMMON = "Wuber"
 W.LWords(function() -- (the game reads these two globals: set again when the language changes)
-	BINDING_NAME_WUBER_TOGGLE = W.L["Open or close FairSummon"]
+	BINDING_NAME_FAIRSUMMON_TOGGLE = W.L["Open or close FairSummon"]
 	if type(_G) == "table" then
-		_G["BINDING_NAME_CLICK WuberDriveButton:LeftButton"] = W.L["Key for the big button"]
+		_G["BINDING_NAME_CLICK FairSummonDriveButton:LeftButton"] = W.L["Key for the big button"]
 	end
 end)
 -- the handler stays with the Gamepad UI too: Bindings.xml's "Open or close Wuber" key calls it (no SLASH_ name: no chat command)

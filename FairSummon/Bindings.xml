@@ -1,6 +1,6 @@
 <Bindings>
-	<Binding name="WUBER_TOGGLE" category="BINDING_HEADER_WUBER">
-		if SlashCmdList and SlashCmdList["WUBER"] then SlashCmdList["WUBER"]("") end
+	<Binding name="FAIRSUMMON_TOGGLE" category="BINDING_HEADER_FAIRSUMMON">
+		if SlashCmdList and SlashCmdList["FAIRSUMMON"] then SlashCmdList["FAIRSUMMON"]("") end
 	</Binding>
-	<Binding name="CLICK WuberDriveButton:LeftButton" category="BINDING_HEADER_WUBER"/>
+	<Binding name="CLICK FairSummonDriveButton:LeftButton" category="BINDING_HEADER_FAIRSUMMON"/>
 </Bindings>

@@ -297,7 +297,7 @@ local LIFT_STRATA = "FULLSCREEN_DIALOG"
 local LIFT_FLOOR = 1000 -- above every overlay of the window at its usual levels
 local LIFT_HEAD = 60 -- room above the highest overlay
 local LIFT_CAP = 9900 -- levels stop at 10000: room for the card's own parts
-local LIFT_OVER = { "WuberFrame", "WuberDriveButton", "WuberDriveMini", "WuberGoButton" } -- the overlays the card goes above
+local LIFT_OVER = { "WuberFrame", "FairSummonDriveButton", "WuberDriveMini", "WuberGoButton" } -- the overlays the card goes above
 local EDGE = 12 -- from the handset and the screen's edge
 local MIN_SCALE = 0.6
 

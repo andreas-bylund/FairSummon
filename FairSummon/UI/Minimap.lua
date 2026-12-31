@@ -58,7 +58,7 @@ local function dodgeAngle(b, baseDeg, r)
 	if type(InCombatLockdown) == "function" and call(InCombatLockdown) == true then return baseDeg end
 	if type(UIParent) ~= "table" then return baseDeg end
 	-- with neither drive frame on screen there is nothing to step away from: measure nothing
-	local drive, mini = shownFrame("WuberDriveButton"), shownFrame("WuberDriveMini")
+	local drive, mini = shownFrame("FairSummonDriveButton"), shownFrame("WuberDriveMini")
 	if not (drive or mini) then return baseDeg end
 	local ue = N(UIParent:GetEffectiveScale())
 	local sw, sh = UIParent:GetSize()

@@ -64,3 +64,28 @@ function Fav.Toggle(dest)
 	W.db.bylundPlaces[n] = not W.db.bylundPlaces[n] or nil
 	W.Fire("SETTINGS", "bylundPlaces")
 end
+
+-- Keys the player chose for Bylund Summons in the game's Key Bindings: its folder still names them (Bindings.xml), under Wuber's
+-- names. They are moved to this addon's own names. Never without that folder: then the keys are Wuber's.
+local MOVE = { { "WUBER" .. "_TOGGLE", "FAIRSUMMON_TOGGLE", "opens FairSummon" }, { "CLICK Wuber" .. "DriveButton:LeftButton", "CLICK FairSummonDriveButton:LeftButton", "presses the big button" } }
+local loaded = type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
+if "FairSummon" ~= "BylundSummons" and type(loaded) == "function" and loaded("BylundSummons") then
+	local f = CreateFrame("Frame")
+	f:RegisterEvent("PLAYER_ENTERING_WORLD")
+	f:SetScript("OnEvent", function()
+		f:UnregisterAllEvents()
+		W.AfterCombat(function()
+			if not (GetBindingKey and SetBinding and SaveBindings and GetCurrentBindingSet) then return end
+			local moved = false
+			for _, m in ipairs(MOVE) do
+				for _, key in ipairs({ GetBindingKey(m[1]) }) do
+					if SetBinding(key, m[2]) then
+						moved = true
+						W.Print("Your key " .. key .. " now " .. m[3] .. ".")
+					end
+				end
+			end
+			if moved then SaveBindings(GetCurrentBindingSet()) end
+		end)
+	end)
+end

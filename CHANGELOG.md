@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2 (2026-12-31)
+
+- Fixed the warning "Binding CLICK WuberDriveButton:LeftButton was attempted to be loaded more than once". The key bindings and the big button now have names of their own, so they don't clash with Wuber's.
+- If you set a key for FairSummon 0.6.1 in the game's Key Bindings, please set it again.
+
 ## 0.6.1 (2026-12-31)
 
 First public version, based on Wuber 4.2.0.

@@ -3,7 +3,7 @@
 ## Notes: A small summons list for Warlocks and their customers. Works with players who use Wuber.
 ## Author: Anita Lift (Wuber), changed by Andreas
 ## X-License: GPL-3.0-only
-## Version: 0.6.1 (Wuber 4.2.0)
+## Version: 0.6.2 (Wuber 4.2.0)
 ## IconTexture: Interface\AddOns\FairSummon\Media\bylund
 ## SavedVariables: FairSummonDB
 ## OptionalDeps: OpenMap, Wuber, BylundSummons

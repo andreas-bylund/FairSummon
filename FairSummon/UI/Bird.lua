@@ -25,7 +25,7 @@ if select(2, ...).bylundOff then return end -- Module: UI.Bird
 -- right edge, else its left edge, else below it; on screen, clear of MinimapCluster when it can), a strata below the map's, the mouse only on
 -- the card. Setting (Riding): "Flight offers" (W.db.birdTip, default on): the only place the offers are switched off. The card has
 -- no "Don't show again" link (a driver pressed it by mistake and lost every offer for good); its x closes this one card and its
--- tooltip says where to switch the offers off. The big round button (the driver's WuberDriveButton) and its console never lie over
+-- tooltip says where to switch the offers off. The big round button (the driver's FairSummonDriveButton) and its console never lie over
 -- the card: it is placed clear of them, and moved again when the player drags the button onto it. The card fades in 0.2 s and
 -- stays until the player closes it (x, Book), takes a flight or closes the flight map (TAXIMAP_CLOSED, or a once-a-second check that the map is still shown); no timer hides it. It fades out 0.2 s. Its click opens
 -- Confirm for that driver (not secure; the taxi map stays). Core.Flights keeps its own
@@ -208,9 +208,9 @@ local function hits(x, y)
 	return x.l < y.r and y.l < x.r and x.b < y.t and y.b < x.t
 end
 
--- the big round button (the driver's WuberDriveButton) and its console, while they show: { frame, rect } for each.
+-- the big round button (the driver's FairSummonDriveButton) and its console, while they show: { frame, rect } for each.
 -- Whatever the player dragged them onto, no part of the card may lie under them.
-local BIG_PIECES = { "WuberDriveButton", "WuberDriveMini" }
+local BIG_PIECES = { "FairSummonDriveButton", "WuberDriveMini" }
 local function bigPieces()
 	local out = {}
 	for _, name in ipairs(BIG_PIECES) do

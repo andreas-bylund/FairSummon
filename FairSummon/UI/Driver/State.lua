@@ -27,7 +27,7 @@ if select(2, ...).bylundOff then return end -- Module: UI.Driver.State
 --
 --   status line        Open / Paused / Closed / In combat, "50s to Undercity" (tap: the price
 --                      and place sheet), today's rides and gold
---   the big button     WuberDriveButton (Drive_Button.lua) docks over the slot here; its title
+--   the big button     FairSummonDriveButton (Drive_Button.lua) docks over the slot here; its title
 --                      always says what its next click does. A Skip pill sits beside it.
 --   control row        Open / Close (the secure WuberGoButton lies over it when going online
 --                      also posts the advert), Pause / Resume, Advertise (WuberAdvertButton)

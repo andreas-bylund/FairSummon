@@ -1181,8 +1181,8 @@ function W.MissingParts() return {} end -- (Wuber's check for a half-installed u
 
 for i, cmd in ipairs({ "/summons", "/fsum" }) do _G["SLASH_FAIRSUMMON" .. i] = cmd end
 SlashCmdList.FAIRSUMMON = function(msg) SlashCmdList.WUBER(msg) end
-BINDING_HEADER_WUBER = TITLE
-BINDING_NAME_WUBER_TOGGLE = "Open or close " .. TITLE
+BINDING_HEADER_FAIRSUMMON = TITLE
+BINDING_NAME_FAIRSUMMON_TOGGLE = "Open or close " .. TITLE
 
 L.Button, L.Text = button, text -- (Mini.lua)
 

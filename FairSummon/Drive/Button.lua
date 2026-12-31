@@ -1,5 +1,5 @@
 if select(2, ...).bylundOff then return end -- Module: Drive.Button
--- Purpose: The secure WuberDriveButton: size, place, key binding, dock/float, paint, clicks, skin,
+-- Purpose: The secure FairSummonDriveButton: size, place, key binding, dock/float, paint, clicks, skin,
 --   DR.BuildButton, Skip, start-up.
 -- API: DR.AutoScale, DR.Scale, DR.SetScale, DR.ResetPosition, DR.ApplyBinding, DR.SetKey, B.Place,
 --   B.Dock, B.Floating, B.Docked, B.Solo, B.MiniRows, B.SetShown, B.SetLocked, B.Locked, B.CanMove, B.StartDrag, B.StopDrag,
@@ -385,7 +385,7 @@ function DR.ApplyBinding()
 		if not active then return end
 		local key = btnDB().key
 		if type(key) == "string" and key ~= "" and type(SetOverrideBindingClick) == "function" then
-			SetOverrideBindingClick(b, true, key, "WuberDriveButton", "LeftButton")
+			SetOverrideBindingClick(b, true, key, "FairSummonDriveButton", "LeftButton")
 		end
 	end)
 end
@@ -1705,7 +1705,7 @@ function DR.BuildButton()
 		W.AfterCombat(DR.BuildButton)
 		return nil
 	end
-	local b = CreateFrame("Button", "WuberDriveButton", UIParent, "SecureActionButtonTemplate")
+	local b = CreateFrame("Button", "FairSummonDriveButton", UIParent, "SecureActionButtonTemplate")
 	DR.button = b
 	b:SetSize(WIDTH, HEIGHT)
 	b:SetFrameStrata("MEDIUM")
