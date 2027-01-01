@@ -351,7 +351,7 @@ local function Drivers()
 	local out = {}
 	for i = 1, #list do
 		local d = list[i]
-		if type(d) == "table" and not Hidden(d.key) then out[#out + 1] = d end
+		if type(d) == "table" and not Hidden(d.key) and not W.BylundStale(d) then out[#out + 1] = d end
 	end
 	return out
 end

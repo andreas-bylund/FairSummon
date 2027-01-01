@@ -120,6 +120,15 @@ local function status(d)
 	return STATUS[d.state] or "Busy"
 end
 
+-- An open driver who has said nothing since the window opened, and not for a while before: how long ago, or nil. They have been asked
+-- when it opened, and most answer within a few seconds.
+local SILENT, openedAt = 120, 0
+local function silent(d)
+	local heard = d.raw and N(d.raw.heard)
+	local age = heard and now() - heard
+	return d.state == "open" and age and age >= SILENT and heard < openedAt and math.floor(age / 60) or nil
+end
+
 local function matches(d)
 	if openOnly and status(d) ~= "Open" then return false end
 	if favOnly and not Fav.Has(d.dest) then return false end
@@ -166,7 +175,13 @@ local shown = {}
 local function drivers()
 	shown = {}
 	local rest, seen = {}, {}
-	for _, d in ipairs(sorted(UI.Drivers())) do
+	local list = sorted(UI.Drivers())
+	if not W.db.bylundSort then -- (who has not answered yet: after the others)
+		local late = {}
+		for i = #list, 1, -1 do if silent(list[i]) then table.insert(late, 1, table.remove(list, i)) end end
+		for _, d in ipairs(late) do list[#list + 1] = d end
+	end
+	for _, d in ipairs(list) do
 		seen[Fav.Name(d.dest)] = true
 		if matches(d) then
 			local to = Fav.Has(d.dest) and shown or rest
@@ -446,7 +461,9 @@ local function drawList(f)
 			r.key, r.empty = d.key, d.place
 			r.on = d.key ~= nil and d.key == pick or d.place ~= nil and d.place == pickPlace
 			r.place:SetText(d.label or W.PlaceLabel(d.dest))
-			r.place:SetTextColor(T.RGB(d.place and "muted" or "white"))
+			local ago = not d.place and silent(d)
+			if ago then st = ("%d min ago"):format(ago) end
+			r.place:SetTextColor(T.RGB((d.place or ago) and "muted" or "white"))
 			r.name:SetText(d.who or "")
 			r.status:SetText(st)
 			r.status:SetTextColor(T.RGB((st == "Open" or d.mine or d.want) and "teal" or d.place and "off" or "muted"))
@@ -644,6 +661,8 @@ local function set(key, v)
 	W.Fire("SETTINGS", key)
 end
 local SETTINGS = {
+	{ "Keep the list ready", "Listens in the background. Sends nothing.",
+		function() return W.db.bylundListen ~= false end, function(on) set("bylundListen", on) end },
 	{ "Drivers on the world map", "Off: nothing is drawn when you open the map.",
 		function() return W.db.mapPins ~= false end, function(on) W.Map.SetShown(on) end },
 	{ "Offers at the flight master", "Shows when a summon beats flying.",
@@ -838,6 +857,7 @@ function L.Open()
 	if W.Char then W.Char().bylundDrive = nil end
 	if win:IsShown() then return L.Draw() end
 	ui.opens = (ui.opens or 0) + 1
+	openedAt = now()
 	place()
 	win:Show()
 	if W.FindLog then W.FindLog.Window(true) end
@@ -1115,21 +1135,22 @@ function L.OnRide()
 end
 
 -- A favourite place that had no open driver and now has one: one short line, a click on it chooses that driver.
--- The first minute after login only fills in who was there already, and a place is named at most every ten minutes.
-local QUIET, AGAIN = 60, 600
+-- The first minute after login only fills in who was there already (six while the list fills by listening alone), and a place is named at most every ten minutes.
+local function quiet() return W.BylundListens() and 360 or 60 end
+local AGAIN = 600
 local open, told, since, looking = {}, {}, nil, false
 local function look()
 	looking = false
 	local now_, was = now(), open
 	open = {}
-	for _, d in ipairs(next(Fav.All()) and UI.Drivers() or {}) do
+	for _, d in ipairs(next(Fav.All()) and UI.Drivers(nil, true) or {}) do
 		if d.state == "open" and d.key ~= W.myKey and Fav.Has(d.dest) then
 			local place = Fav.Name(d.dest)
 			if W.Bounty.Mine() and W.Bounty.Mine().place == place then told[place] = now_ end -- (said below, once)
 			if not open[place] or d.price < open[place].price then open[place] = d end
 		end
 	end
-	if W.db.bylundTell == false or not since or now_ - since < QUIET or inCombat() or rideActive(rideView()) or UI.IsShown() then return end
+	if W.db.bylundTell == false or not since or now_ - since < quiet() or inCombat() or rideActive(rideView()) or UI.IsShown() then return end
 	for place, d in pairs(open) do
 		if not was[place] and now_ - (told[place] or -AGAIN) >= AGAIN then
 			told[place] = now_

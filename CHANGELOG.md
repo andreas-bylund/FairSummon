@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 (2027-01-01)
+
+- The list is kept ready while the window is closed. The addon stays in its hidden channel and only listens, so nothing extra is sent. It takes a few minutes to fill after login. Switch it off under Settings, "Keep the list ready".
+- A driver who has been silent for six minutes is no longer shown. One who has not answered yet when you open the list is dimmed, with how long ago they were heard.
+
 ## 0.6.2 (2026-12-31)
 
 - Fixed the warning "Binding CLICK WuberDriveButton:LeftButton was attempted to be loaded more than once". The key bindings and the big button now have names of their own, so they don't clash with Wuber's.

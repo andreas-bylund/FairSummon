@@ -483,7 +483,7 @@ function Mod.role()
 	if recent(S.uiAt, t) or recent(S.eatsAt, t) then return "rider" end
 	-- (2.8.3; 3.0.0: a bell) listens only: every send of a rider waits for her window, S.uiAt. Not once a name of the walk has
 	-- refused her: a listener holds nothing then and joins nothing more (no dead names while Wuber is not in use)
-	if (eatsListening() or W.AnyWatch and W.AnyWatch()) and not refusedAny() then return "rider" end
+	if (eatsListening() or W.AnyWatch and W.AnyWatch() or W.BylundListens()) and not refusedAny() then return "rider" end
 	return nil
 end
 

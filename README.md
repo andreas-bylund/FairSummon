@@ -39,6 +39,7 @@ FairSummon is not made or supported by the author of Wuber. Please report proble
 | Main window | Passenger window with themes and effects | One list: place, driver, status, price |
 | Order of the list | Marked drivers can come first | Your own favourite places, then open drivers, then the lowest price. No name or mark goes first |
 | Drivers under 1g | Hidden, except during Wuber Hour | Always shown |
+| With the window closed | Leaves the channel after two minutes | Keeps listening, so the list is ready. Can be switched off |
 | World map | Drivers shown from the start | Off until you switch it on |
 | Food and water from Mages | Yes (Wuber Eats) | Removed |
 | Adverts in public chat | Advertise button | Removed |
@@ -50,6 +51,7 @@ FairSummon is not made or supported by the author of Wuber. Please report proble
 
 - **One list.** Sort by place, driver, status or price, or search.
 - **Favourites.** Put a star on the places you use and see them first.
+- **Ready when you open it.** The addon listens quietly while the window is closed, so the list is usually filled already. It can be switched off.
 - **Four clear steps.** Requested, in group, summon, pay.
 - **Ask for a place** when nobody is selling it yet. Warlocks see what people ask for.
 - **You pay by hand.** The addon never puts gold in a trade.

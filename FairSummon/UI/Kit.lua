@@ -284,7 +284,8 @@ end
 -- Every driver heard, open first, then busy, then paused; within each the cheapest first: no mark or name goes before another.
 -- UI.Drivers(1): just the first one that has a view, in no order (what "is anyone heard" needs: the signal bars ask it at
 -- every redraw, and a view of all forty is a lot to make for a yes or a no); the list is empty exactly when the full list is.
-function UI.Drivers(atMost)
+-- Who has been silent too long is left out (Bylund/Defaults.lua, W.BylundStale). all: they too.
+function UI.Drivers(atMost, all)
 	local src
 	if type(W.DriversSorted) == "function" then
 		local list = call(W.DriversSorted)
@@ -298,7 +299,7 @@ function UI.Drivers(atMost)
 	end
 	local out, seen = {}, {}
 	for _, d in ipairs(src) do
-		local v = driverView(d)
+		local v = (all or not W.BylundStale(d)) and driverView(d) or nil
 		if v and not seen[v.key] then
 			seen[v.key] = true
 			out[#out + 1] = v

@@ -5,7 +5,7 @@ local QUIET = {
 	fx = "off", reduceMotion = true, plates = false, mapPins = false,
 	birdTip = false, flightOffers = false, flightMapCard = false, nextStop = false, suggestions = false,
 	tipsOn = false, weeklyRecap = false, newsCard = false, midFlight = false, mageTip = false, eatsOffers = false,
-	glowOthers = false, ballerOthers = false, xmasHat = false, bylundSound = true,
+	glowOthers = false, ballerOthers = false, xmasHat = false, bylundSound = true, bylundListen = true,
 }
 for k, v in pairs(QUIET) do W.DEFAULTS[k] = v end
 
@@ -17,6 +17,18 @@ local GONE = {
 }
 W.BylundDrop = { tips = true, flightOffers = true, showDriverNotes = true, listButtons = true, ballerShades = true, myEmblem = true, showEnglish = true, ["drive.adEvery"] = true }
 for k in pairs(GONE) do W.BylundDrop[k] = true end
+
+-- The list is kept ready while the window is closed: the player stays in the hidden channel and only listens (Net.ChannelSlots, Mod.role:
+-- as Wuber does for a player who waits for a driver to a place). Nothing is asked or sent for it.
+function W.BylundListens() return W.db ~= nil and W.db.bylundListen ~= false end
+-- Who has said nothing for this long is not shown: an open driver is heard every few minutes, at most five and a half in the tests.
+W.BYLUND_FRESH = 360
+function W.BylundStale(d)
+	local heard = type(d) == "table" and tonumber(d.heard)
+	if not heard or GetTime() - heard <= W.BYLUND_FRESH then return false end
+	local r = W.ride
+	return not (type(r) == "table" and r.driverKey ~= nil and r.driverKey == d.key)
+end
 
 local init = W.InitDB
 -- This addon was called Bylund Summons before. What was saved under that name is taken over once, when nothing is saved under the
