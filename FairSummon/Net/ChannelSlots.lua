@@ -470,6 +470,22 @@ local function recent(at, t)
 end
 
 local refusedAny -- (below, with the places)
+-- (Bylund) whether a name that let her in is still hers
+local function bylundHeld()
+	for l in pairs(S.inSince) do
+		if not S.leaving[l] and W.Mod("Net.Base").answered(l) then return true end
+	end
+	return false
+end
+-- how many names have refused her
+local function bylundRefused()
+	local C, n = chan(), 0
+	for i = 1, 12 do
+		local name = C.Name and C.Name(i)
+		if name and (C.refuses and C.refuses(name) or W.Mod("Net.Base").turnedAway(name)) then n = n + 1 end
+	end
+	return n
+end
 
 -- B1: "driver" (an open driver, or one who closed less than K.AFTER s ago), "rider" (her window is open or she is a
 -- Delivering courier, or either ended less than K.AFTER s ago; 2.8.3: or Wuber Eats listens for Mages now; 3.0.0: or a bell
@@ -483,7 +499,8 @@ function Mod.role()
 	if recent(S.uiAt, t) or recent(S.eatsAt, t) then return "rider" end
 	-- (2.8.3; 3.0.0: a bell) listens only: every send of a rider waits for her window, S.uiAt. Not once a name of the walk has
 	-- refused her: a listener holds nothing then and joins nothing more (no dead names while Wuber is not in use)
-	if (eatsListening() or W.AnyWatch and W.AnyWatch() or W.BylundListens()) and not refusedAny() then return "rider" end
+	if (eatsListening() or W.AnyWatch and W.AnyWatch()) and not refusedAny() then return "rider" end
+	if W.BylundListens(bylundRefused, bylundHeld) then return "rider" end
 	return nil
 end
 

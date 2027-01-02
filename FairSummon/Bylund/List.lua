@@ -550,11 +550,19 @@ local function clickerAway(rv)
 	return type(g) == "table" and g.phase == "w" and rv.rank < Kit.RIDE_RANK.summoning
 end
 
--- the line, and the button that goes with it: "invite", "summon", "end" or "back"
+-- after the ride: whether I am still in the driver's group (Net.Rides leaves it by itself a few seconds after a payment; not a group
+-- that was mine before the ride, nor in a fight)
+local function stillWith(rv)
+	local r = rv.raw
+	if r.wasGrouped or r.crewRide or not W.InGroup() then return false end
+	return W.InGroupWith(r.driverKey) or r.inviter ~= nil and W.InGroupWith(r.inviter) or false
+end
+
+-- the line, and the button that goes with it: "invite", "summon", "end", "leave", "done" or "back"
 local function rideWords(rv)
 	local st, who = rv.state, rv.short
 	local price = W.Money(UI.PayTotal(rv))
-	if st == "done" then return "The ride is finished.", "back" end
+	if st == "done" then return "The ride is finished.", stillWith(rv) and "leave" or "done" end
 	if st == "declined" then return ("%s can't take this ride."):format(who), "back" end
 	if st == "timeout" then return ("No answer from %s."):format(who), "back" end
 	if st == "cancelled" then return "The ride was cancelled.", "back" end
@@ -584,7 +592,15 @@ local function rideWords(rv)
 	return "You are in the group. Stay where you are."
 end
 
+local leftId = nil -- the ride whose group the player left with the button
 local DO = {
+	leave = { "Leave group", function()
+		if inCombat() then UI.Toast("Leave combat first", "warn") return end
+		local rv = rideView()
+		leftId = rv and rv.id or nil
+		call(W.LeaveGroup)
+	end },
+	done = { "Done", function() UI.Dismiss(true) UI.Toggle(false) end },
 	invite = { "Accept invite", function()
 		if call(W.AcceptInvite) ~= true then UI.Toast("Click Accept on the invite window", "warn") end
 	end },
@@ -671,6 +687,8 @@ local SETTINGS = {
 		function() return W.db.bylundTell ~= false end, function(on) set("bylundTell", on) end },
 	{ "Tell me when someone wants a summon", "The place and what they would pay.",
 		function() return W.db.ridersWaiting ~= false end, function(on) set("ridersWaiting", on) end, warlock = true },
+	{ "Close when the ride is finished", "A few seconds after you have left the group.",
+		function() return W.db.bylundClose ~= false end, function(on) set("bylundClose", on) end },
 	{ "Sound when a summon is ready", "One short sound.",
 		function() return W.db.bylundSound ~= false end, function(on) set("bylundSound", on) end },
 	{ "Minimap button", "Opens the list.",
@@ -1114,9 +1132,31 @@ end
 -- The ride says something; events
 ---------------------------------------------------------------------------
 
+-- A finished ride closes its window by itself: END seconds after the player is out of the driver's group, or at once when they left it
+-- with the button. Looked at once a second, and only while there is a finished ride. W.db.bylundClose = false: it stays.
+local END, endId, outAt = 5, nil, nil
+local function endLook()
+	local rv = rideView()
+	if not (rv and rv.id == endId and rv.state == "done") or ui.dismissed[rv.id] then endId, outAt = nil, nil return end
+	W.After(1, function() W.Safe("ride's end", endLook) end)
+	if stillWith(rv) then outAt = nil return end
+	local t = now()
+	if not outAt then outAt = t changed() end
+	if W.db.bylundClose == false or asked == "settings" then return end
+	if leftId ~= rv.id and t - max(outAt, openedAt) < END then return end
+	local up = win and win:IsShown() and view == "ride"
+	UI.Dismiss(true)
+	if up then UI.Toggle(false) end
+	changed()
+end
+
 function L.OnRide()
 	local rv = rideView()
 	if not rv then return changed() end
+	if rv.state == "done" and endId ~= rv.id then
+		endId, outAt = rv.id, nil
+		W.After(1, function() W.Safe("ride's end", endLook) end)
+	end
 	local mark = rv.state .. (rv.portalUp and "+portal" or "")
 	if ui.toasted[rv.id] ~= mark then
 		ui.toasted[rv.id] = mark

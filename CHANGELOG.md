@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 (2027-01-02)
+
+- Fixed: the ride window could say "You have arrived" and ask for payment before the summon had come, when the driver's addon said so too early. It now waits for the summon, unless you already stand at the place.
+- Fixed: the list stopped being kept ready in the background when the game refused one of the hidden channels. The next one is tried instead, four at most.
+- After a finished ride the button says "Leave group" or "Done" instead of "Back to the list", and the window closes by itself after a few seconds. Switch that off under Settings, "Close when the ride is finished".
+
 ## 0.7.0 (2027-01-01)
 
 - The list is kept ready while the window is closed. The addon stays in its hidden channel and only listens, so nothing extra is sent. It takes a few minutes to fill after login. Switch it off under Settings, "Keep the list ready".

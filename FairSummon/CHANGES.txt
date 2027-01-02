@@ -21,6 +21,8 @@ Changed on 2026-12-31:
 - Close asks nothing: riders in the group, or who have paid, still get their summon. Regulars can get a lower price again.
 - The list is kept ready while the window is closed: the addon stays in the hidden channel and only listens. It can be switched off.
 - A driver who has been silent for six minutes is not shown.
+- A driver's word that the player has arrived is not believed before a summon has begun, unless the player stands there.
+- After a ride the button says Leave group or Done, and the window closes by itself. That can be switched off.
 - The key bindings and the big button have names of their own, so they don't clash with Wuber's.
 - It was called Bylund Summons up to 0.5.0.
 Fonts: Inter, SIL Open Font License 1.1, see Media/fonts/OFL.txt.

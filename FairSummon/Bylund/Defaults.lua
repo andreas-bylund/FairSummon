@@ -20,7 +20,21 @@ for k in pairs(GONE) do W.BylundDrop[k] = true end
 
 -- The list is kept ready while the window is closed: the player stays in the hidden channel and only listens (Net.ChannelSlots, Mod.role:
 -- as Wuber does for a player who waits for a driver to a place). Nothing is asked or sent for it.
-function W.BylundListens() return W.db ~= nil and W.db.bylundListen ~= false end
+-- The game refuses some of the channel names. Then the next ones are tried for LOOK seconds, and one that lets the player in is kept; with
+-- none found it rests for REST seconds. A refused name takes a place in the player's channel list until they log out, so after MOST of them
+-- nothing more is tried. (Wuber's own quiet listeners give up for the whole session at the first refusal.)
+local LOOK, REST, MOST = 90, 900, 4
+local lookFrom
+function W.BylundListens(refused, held)
+	if W.db == nil or W.db.bylundListen == false then return false end
+	local no = refused and refused() or 0
+	if no == 0 then lookFrom = nil return true end
+	local t = GetTime()
+	if held() then lookFrom = t return true end
+	if no >= MOST then return false end
+	if not lookFrom or t - lookFrom >= LOOK + REST then lookFrom = t end
+	return t - lookFrom < LOOK
+end
 -- Who has said nothing for this long is not shown: an open driver is heard every few minutes, at most five and a half in the tests.
 W.BYLUND_FRESH = 360
 function W.BylundStale(d)

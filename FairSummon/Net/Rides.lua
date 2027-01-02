@@ -1198,6 +1198,11 @@ local function heardStage(key, f)
 		end
 		return fireRide(r)
 	end
+	if stage == "arrived" and (RANK[r.state] or 0) < RANK.summoning and not (r.summonUp or r.tookBox or r.summonAccepted or r.restored)
+		and not W.HereIs(r.dest) then
+		W.Log("myride.summon", "driver-says-arrived-but-no-summon-came", key)
+		return fireRide(r)
+	end
 	-- a step that arrives after a later one (whispers can cross): it does not move the label, the payee or the crew back
 	local order = STAGE_ORDER[stage]
 	if r.stageSeen and order < r.stageSeen then return end
